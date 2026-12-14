@@ -8,8 +8,8 @@ import { BarChart3, Code2, Palette, Wrench } from "lucide-react";
 export const profile = {
   name: "Vignesh K",
   location: "Bengaluru, India",
-  roles: ["Aspiring Data Analyst", "Full Stack Developer"],
-  headline: "Aspiring Data Analyst | Full Stack Developer",
+  roles: ["Data Analyst", "Full Stack Developer"],
+  headline: "Data Analyst | Full Stack Developer",
   intro:
     "I'm an Information Technology student in Bengaluru who turns raw data into clear insights and builds web apps people can use.",
   about: [
