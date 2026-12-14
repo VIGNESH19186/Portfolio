@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { @apply bg-[#f2fbfd] font-sans text-[#374552] antialiased dark:bg-ink dark:text-slate-200; }
+::selection { background: #d1e4ff; color: #263746; }
+
+@layer components {
+  .section { @apply mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20; }
+  .card { @apply rounded-2xl border border-[#d5dfe4] bg-white p-6 shadow-sm transition duration-300 dark:border-white/10 dark:bg-navy; }
+  .card-hover { @apply hover:-translate-y-1 hover:border-indigo-300 hover:shadow-xl hover:shadow-indigo-500/10; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400; }
+  .btn-primary { @apply btn bg-indigo-500 text-white shadow-md shadow-indigo-500/20 hover:bg-indigo-600; }
+  .btn-ghost { @apply btn border border-[#cbd6dc] bg-white/70 text-[#4b5560] hover:border-indigo-300 hover:bg-[#e7eff2] hover:text-indigo-700 dark:border-white/15 dark:bg-transparent dark:text-slate-200 dark:hover:border-indigo-400 dark:hover:text-indigo-300; }
+  .chip { @apply rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-700 dark:bg-indigo-400/10 dark:text-indigo-300; }
+  .input { @apply w-full rounded-xl border border-[#cbd6dc] bg-white px-4 py-2.5 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/30 dark:border-white/15 dark:bg-ink dark:text-slate-100; }
+}
+
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.show { opacity: 1; transform: none; }
+.caret { display: inline-block; width: 2px; height: 1em; margin-left: 3px; vertical-align: -0.12em; background: currentColor; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.grid-bg {
+  background-image: linear-gradient(to right, rgba(76,96,121,.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(76,96,121,.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 10%, transparent 78%);
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .caret { animation: none; }
+}
